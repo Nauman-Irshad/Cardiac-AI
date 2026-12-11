@@ -28,3 +28,6 @@ The target is historical self-reported disease, not future cardiac risk or acute
 
 ## Reproducibility
 `pip install -r requirements.txt` then `python test_smoke.py`. To execute and save notebook outputs: `jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 CardioTwin_Lab.ipynb`.
+
+## Interactive device and cohort explorer
+The landing page now includes an explicitly illustrative test cassette that reflects manually entered biomarker values, actual cycle-level CDC counts, fictional reference/comparison presets, live calibrated model scores, and a sensitivity plot. The strip visualization is not a validated image-to-concentration calibration. The official BM Diagnostics device page is linked separately. All inference happens locally in the browser.
