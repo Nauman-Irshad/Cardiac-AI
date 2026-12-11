@@ -34,3 +34,6 @@ The landing page now includes an explicitly illustrative test cassette that refl
 
 ## Hardware-to-software workflow explorer
 The landing page includes a seven-stage clickable and playable product workflow based on [HeartBeat Test](https://bmdiagnostics.it/elements/heartbeat-test/) and [TestWise](https://bmdiagnostics.it/elements/test-wise/) public documentation. The generic lateral-flow strip cutaway is educational, not a verified BM Diagnostics internal layout. The research prototype accepts manual biomarker values only and does not implement the commercial assay reader or risk model.
+
+## Research positioning and related work
+See [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md) and the interactive Literature Review section in `index.html` for 12 selected publications, BM Diagnostics product documentation, research gaps, comparison matrix, and a proposed validation roadmap. This focused narrative review does not claim exhaustive novelty or commercial superiority.
