@@ -1,0 +1,37 @@
+name: Execute public NHANES research notebook
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/execute-notebook.yml'
+permissions:
+  contents: write
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Software smoke test
+        run: python test_smoke.py
+      - name: Download public CDC data
+        run: python -c "from core import load_data; d=load_data(); print('Eligible records:',len(d))"
+      - name: Execute real-data notebook and preserve outputs
+        env:
+          MPLBACKEND: Agg
+        run: jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 CardioTwin_Lab.ipynb
+      - name: Publish public source files and verified research outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/*.xpt CardioTwin_Lab.ipynb outputs/*.csv outputs/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Save executed NHANES notebook, public datasets and research outputs"
+            git push origin HEAD:main
+          fi
