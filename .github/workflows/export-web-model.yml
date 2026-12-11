@@ -1,0 +1,34 @@
+name: Export real NHANES browser model
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'export_web_model.py'
+      - '.github/workflows/export-web-model.yml'
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies
+        run: pip install -r requirements.txt
+      - name: Train on public NHANES and validate browser inference
+        run: python export_web_model.py
+      - name: Check JavaScript syntax
+        run: node --check web/app.js && node --check web/model-data.js
+      - name: Publish real-data browser model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/model-data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated real NHANES browser inference model"
+            git push origin HEAD:main
+          fi
