@@ -1,0 +1,37 @@
+name: Download licensed clinical photography
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/clinical-photos.yml'
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch selected free-to-use photographs
+        run: |
+          mkdir -p web/images
+          curl --fail --location --retry 2 --max-time 45 'https://images.pexels.com/photos/5215023/pexels-photo-5215023.jpeg?auto=compress&cs=tinysrgb&w=1280' -o 'web/images/clinical-consultation.jpg'
+          curl --fail --location --retry 2 --max-time 45 'https://images.pexels.com/photos/8442560/pexels-photo-8442560.jpeg?auto=compress&cs=tinysrgb&w=1000' -o 'web/images/laboratory-samples.jpg'
+          curl --fail --location --retry 2 --max-time 45 'https://images.pexels.com/photos/6285367/pexels-photo-6285367.jpeg?auto=compress&cs=tinysrgb&w=1000' -o 'web/images/clinical-data.jpg'
+          python - <<'PY'
+          from pathlib import Path
+          for p in Path("web/images").glob("*.jpg"):
+              b=p.read_bytes()
+              assert len(b)>10000 and b[:2]==b'\xff\xd8', f"Invalid JPEG: {p}"
+              print(p,len(b))
+          PY
+      - name: Publish photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/images/*.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Store licensed clinical stock photography locally"
+            git push origin HEAD:main
+          fi
