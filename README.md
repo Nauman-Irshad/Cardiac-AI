@@ -31,3 +31,6 @@ The target is historical self-reported disease, not future cardiac risk or acute
 
 ## Interactive device and cohort explorer
 The landing page now includes an explicitly illustrative test cassette that reflects manually entered biomarker values, actual cycle-level CDC counts, fictional reference/comparison presets, live calibrated model scores, and a sensitivity plot. The strip visualization is not a validated image-to-concentration calibration. The official BM Diagnostics device page is linked separately. All inference happens locally in the browser.
+
+## Hardware-to-software workflow explorer
+The landing page includes a seven-stage clickable and playable product workflow based on [HeartBeat Test](https://bmdiagnostics.it/elements/heartbeat-test/) and [TestWise](https://bmdiagnostics.it/elements/test-wise/) public documentation. The generic lateral-flow strip cutaway is educational, not a verified BM Diagnostics internal layout. The research prototype accepts manual biomarker values only and does not implement the commercial assay reader or risk model.
