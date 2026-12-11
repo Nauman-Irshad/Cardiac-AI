@@ -1,5 +1,4 @@
-# CardioTwin Lab
-
+# CardioTwin 
 ## Explainable and Measurement-Robust Dual-Biomarker Fusion for AI-Assisted Cardiac Assessment
 
 **Demo work by Nauman Irshad Ali Shah** | Independent research prototype | December 2026
