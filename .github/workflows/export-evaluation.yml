@@ -1,0 +1,31 @@
+name: Export full real-data evaluation metrics
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'export_evaluation.py'
+      - '.github/workflows/export-evaluation.yml'
+permissions:
+  contents: write
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python export_evaluation.py
+      - run: node --check web/app.js && node --check web/evaluation.js && node --check web/evaluation-data.js
+      - name: Publish aggregate evaluation outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/threshold_metrics.csv outputs/feature_summary.csv web/evaluation-data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified real-data threshold metrics and confusion matrices"
+            git push origin HEAD:main
+          fi
